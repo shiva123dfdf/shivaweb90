@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Registration</title>
+<style>
+body {
+    font-family: Arial;
+    background: powderblue;
+}
+.container {
+    width: 500px;
+    margin: auto;
+    margin-top: 50px;
+    background: lightgray;
+    padding: 40px;
+    border-radius: 20px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+}
+
+.error {
+    color: skyblue;
+    font-size: 15px;
+    font-family: verdana;
+}
+.success {
+    border: 2px solid green;
+}
+.fail {
+    border: 2px solid darkred;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}
+</style>
+
+</head>
+
+<body>
+<div class="container">
+<h2>Student Registration</h2>
+<form id="form">
+
+<!-- Name -->
+<label>Name:</label>
+<input type="text" id="name">
+<div id="nameError" class="error"></div>
+
+<!-- Email -->
+<label>Email:</label>
+<input type="text" id="email">
+<div id="emailError" class="error"></div>
+
+<!-- Password -->
+<label>Password:</label>
+<input type="password" id="password">
+<div id="passwordError" class="error"></div>
+
+<!-- Age -->
+<label>Age:</label>
+<input type="number" id="age">
+<div id="ageError" class="error"></div>
+
+<!-- DOB -->
+<label>Date of Birth:</label>
+<input type="date" id="dob">
+<div id="dobError" class="error"></div>
+
+<!-- Phone -->
+<label>Phone:</label>
+<input type="text" id="phone">
+<div id="phoneError" class="error"></div>
+
+<!-- Course -->
+<label>Course:</label>
+<select id="course">
+    <option value="">Select</option>
+    <option>BCA</option>
+    <option>BSc</option>
+    <option>BTech</option>
+</select>
+<div id="courseError" class="error"></div>
+
+<button type="submit">Submit</button>
+
+</form>
+
+</div>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e) {
+    e.preventDefault();
+    let valid = true;
+    // NAME
+    let name = document.getElementById("name");
+    if (name.value == "") {
+        document.getElementById("nameError").innerText = "your name must be entered";
+        name.className = "fail";
+        valid = false;
+    } else {
+        document.getElementById("nameError").innerText = "";
+        name.className = "success";
+    }
+
+    // EMAIL
+    let email = document.getElementById("email");
+    if (email.value.includes("@")) {
+        document.getElementById("emailError").innerText = "Email is correct";
+        email.className = "success";
+    } else {
+        document.getElementById("emailError").innerText = "Invalid email";
+        email.className = "fail";
+        valid = false;
+    }
+
+    // PASSWORD
+    let password = document.getElementById("password");
+    if (password.value.length >= 6) {
+        document.getElementById("passwordError").innerText = "";
+        password.className = "success";
+    } else {
+        document.getElementById("passwordError").innerText = "Min 6 chars";
+        password.className = "fail";
+        valid = false;
+    }
+
+    // AGE
+    let age = document.getElementById("age");
+    if (age.value == "" || age.value < 18 || age.value > 80) {
+        document.getElementById("ageError").innerText = "Age must be 18–80";
+        age.className = "fail";
+        valid = false;
+    } else {
+        document.getElementById("ageError").innerText = "";
+        age.className = "success";
+    }
+
+    // DOB
+    let dob = document.getElementById("dob");
+    if (dob.value == "") {
+        document.getElementById("dobError").innerText = "Select DOB";
+        dob.className = "fail";
+        valid = false;
+    } else {
+        document.getElementById("dobError").innerText = "";
+        dob.className = "success";
+    }
+
+    // PHONE
+    let phone = document.getElementById("phone");
+    if (phone.value.length == 10) {
+        document.getElementById("phoneError").innerText = "";
+        phone.className = "success";
+    } else {
+        document.getElementById("phoneError").innerText = "Enter 10 digits";
+        phone.className = "fail";
+        valid = false;
+    }
+
+    // COURSE
+    let course = document.getElementById("course");
+    if (course.value == "") {
+        document.getElementById("courseError").innerText = "Select course";
+        course.className = "fail";
+        valid = false;
+    } else {
+        document.getElementById("courseError").innerText = "";
+        course.className = "success";
+    }
+
+    // FINAL
+    if (valid) {
+        alert("Form Submitted Successfully");
+    }
+
+});
+
+</script>
+
+</body>
+</html>
